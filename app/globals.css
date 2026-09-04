@@ -210,6 +210,35 @@ p {
   margin: 0 0 2rem;
 }
 
+.donateInline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.donateBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--panel);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.donateBtn:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
 .sectionIntro {
   max-width: 720px;
   color: var(--muted);
@@ -749,6 +778,22 @@ p {
   font-family: var(--mono);
   font-size: 0.8rem;
   margin: 0;
+}
+
+/* ---------- Donate page ---------- */
+.donatePageOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.donateOption h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.donateOption .muted {
+  margin-bottom: 1.5rem;
 }
 
 /* ---------- Responsive ---------- */

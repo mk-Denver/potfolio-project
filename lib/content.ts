@@ -47,7 +47,7 @@ export type Article = {
 export const profile = {
   name: 'Denver Mtange',
   handle: 'mk-Denver',
-  role: 'Protocol engineer & technical writer',
+  role: 'Open-source contributor & technical writer',
   location: 'Kenya',
   tagline:
     'Building open-source protocol infrastructure, Rust developer tooling, and technical writing for the Bitcoin ecosystem.',
@@ -55,6 +55,7 @@ export const profile = {
   email: 'mailto:mtangedenver@gmail.com',
   x: 'https://x.com/Btc_Stoic_',
   linkedin: 'https://www.linkedin.com/in/denver-kiravuka-276344240/',
+  pullos: 'https://www.pullos.dev/u/mk-denver',
 } as const;
 
 export const specs: Spec[] = [

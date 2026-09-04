@@ -30,6 +30,10 @@ export default function HomePage() {
               View specifications
             </Link>
           </div>
+          <div className="donateInline">
+            <iframe src="https://github.com/sponsors/mk-Denver/button" title="Sponsor mk-Denver" height="32" width="114" style={{ border: 0, borderRadius: 6 }}></iframe>
+            <Link href="/donate" className="donateBtn">₿ Donate</Link>
+          </div>
         </div>
       </section>
 

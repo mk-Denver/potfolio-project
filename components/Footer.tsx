@@ -8,6 +8,7 @@ export default function Footer() {
           <a href={profile.github} target="_blank" rel="noreferrer">github</a>
           <a href={profile.x} target="_blank" rel="noreferrer">x</a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer">linkedin</a>
+          <a href={profile.pullos} target="_blank" rel="noreferrer">pullos</a>
           <a href={profile.email}>email</a>
         </div>
         <p className="footerMeta">
