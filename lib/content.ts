@@ -44,18 +44,39 @@ export type Article = {
   url?: string;
 };
 
+export type ProjectLink = {
+  label: string;
+  url: string;
+};
+
+export type Project = {
+  slug: string;
+  name: string;
+  title: string;
+  language: string;
+  period: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+  repo: { name: string; url: string };
+  links?: ProjectLink[];
+};
+
 export const profile = {
   name: 'Denver Mtange',
   handle: 'mk-Denver',
   role: 'Open-source contributor & technical writer',
   location: 'Kenya',
   tagline:
-    'Building open-source protocol infrastructure, Rust developer tooling, and technical writing for the Bitcoin ecosystem.',
+    'Open-source protocol infrastructure for Bitcoin, Lightning, and Nostr — Rust and TypeScript developer tooling, and technical writing.',
   github: 'https://github.com/mk-Denver',
   email: 'mailto:mtangedenver@gmail.com',
   x: 'https://x.com/Btc_Stoic_',
+  xHandle: '@Btc_Stoic_',
   linkedin: 'https://www.linkedin.com/in/denver-kiravuka-276344240/',
   pullos: 'https://www.pullos.dev/u/mk-denver',
+  website: 'https://mtangedenver.me',
+  bitcoinPlusPlus: 'https://btcpp.dev/whois/denver-mtange',
 } as const;
 
 export const specs: Spec[] = [
@@ -172,7 +193,7 @@ export const articles: Article[] = [
     topic: 'Protocol design',
     date: 'Aug 2026',
     summary:
-      'Expanding PIP-01 from discovery-only into a standalone service interface — the `service` block, schema_url vs. event bloat, NIP-98 authentication, split_decision release vocabularies, escrow state machines, deadlock prevention, and the security trade-offs across the lightning_hold_invoice, custodial_escrow, and cashu_escrow subtypes.',
+      'Expanding PIP-01 from discovery-only into a standalone service interface — the service block, schema_url vs. event bloat, NIP-98 authentication, split_decision release vocabularies, escrow state machines, deadlock prevention, and the security trade-offs across the lightning_hold_invoice, custodial_escrow, and cashu_escrow subtypes.',
     url: 'https://openbitcoin.africa/t/designing-standalone-escrows-in-pontmore-pip-01/28',
   },
   {
@@ -182,8 +203,139 @@ export const articles: Article[] = [
     topic: 'Protocol design',
     date: 'Jul 2026',
     summary:
-      'Advertising Pontmore escrow service capabilities directly on Nostr — extending PIP-01 with an optional `service` block (PR #12) so standalone, non-swap applications can discover, parse, and invoke a published escrow service via HTTPS endpoints, NIP-98 authentication, and declared release-decision formats without out-of-band coordination.',
+      'Advertising Pontmore escrow service capabilities directly on Nostr — extending PIP-01 with an optional service block (PR #12) so standalone, non-swap applications can discover, parse, and invoke a published escrow service via HTTPS endpoints, NIP-98 authentication, and declared release-decision formats without out-of-band coordination.',
     url: 'https://openbitcoin.africa/t/introducing-pontmore-a-nostr-native-protocol-for-agent-discovery-escrow-and-swaps/16/2',
+  },
+];
+
+export const projects: Project[] = [
+  {
+    slug: 'pontexplorer',
+    name: 'pontexplorer',
+    title: 'Pontmore Swap Explorer',
+    language: 'TypeScript',
+    period: 'Oct–Dec 2026',
+    summary:
+      'Read-only swap explorer and chain inspector for Pontmore fiat/Bitcoin swaps. Reconstructs swap state from public Nostr events, implementing PIP-01 (Escrow Descriptor), PIP-02 (Coordination Event Chains), and the pontmore/swap@1 profile.',
+    highlights: [
+      'Strict event ID recomputation and Schnorr signature verification',
+      'Automatic relay fetching of public coordination chains',
+      '72-assertion reconstruction test suite',
+    ],
+    stack: ['TypeScript', 'Nostr', 'PIP-01', 'PIP-02', 'swap@1'],
+    repo: { name: 'mk-Denver/pontexplorer', url: 'https://github.com/mk-Denver/pontexplorer' },
+    links: [{ label: 'live explorer', url: 'https://swap-explorer.netlify.app' }],
+  },
+  {
+    slug: 'pontmore-lightning-escrow',
+    name: 'pontmore-lightning-escrow',
+    title: 'Custodial Lightning escrow POC',
+    language: 'JavaScript',
+    period: '2026',
+    summary:
+      'Working custodial Lightning escrow proof-of-concept for the Pontmore protocol, with NIP-98 authentication and a 50-test integration suite.',
+    highlights: [
+      'PIP-01 descriptor served over HTTPS',
+      'NIP-98 Nostr HTTP authentication',
+      '50-test integration suite against the live deployment',
+    ],
+    stack: ['JavaScript', 'Lightning', 'NIP-98', 'PIP-01'],
+    repo: {
+      name: 'mk-Denver/pontmore-lightning-escrow',
+      url: 'https://github.com/mk-Denver/pontmore-lightning-escrow',
+    },
+    links: [
+      {
+        label: 'live descriptor',
+        url: 'https://standalone-escrow.onrender.com/pontmore/v1/descriptor',
+      },
+    ],
+  },
+  {
+    slug: 'PontHTLC',
+    name: 'PontHTLC',
+    title: 'HTLC Bitcoin/Lightning escrow',
+    language: 'Rust',
+    period: 'Oct–Nov 2026',
+    summary:
+      'Non-custodial HTLC-based Bitcoin/Lightning escrow built in Rust using LDK, Pontmore protocol descriptors, and Nostr.',
+    highlights: [
+      'LDK hold-invoice escrow lifecycle',
+      'Pontmore PIP-01 / PIP-02 descriptors and coordination chains',
+      'Nostr transport for coordination and private payloads',
+    ],
+    stack: ['Rust', 'LDK', 'Lightning', 'Nostr', 'Pontmore'],
+    repo: { name: 'mk-Denver/PontHTLC', url: 'https://github.com/mk-Denver/PontHTLC' },
+  },
+  {
+    slug: 'pontpay',
+    name: 'pontpay',
+    title: 'Nostr agent network over Lightning',
+    language: 'TypeScript',
+    period: 'Jun–Dec 2026',
+    summary:
+      'M-Pesa-style agent network built on Nostr via Lightning. Discovers Pontmore agents and escrow services, then coordinates Bitcoin/fiat swaps.',
+    highlights: [
+      'PIP-00 agent discovery and PIP-01 escrow descriptors',
+      'PIP-02 swap state machine on Nostr',
+      'Lightning settlement via Nostr Wallet Connect',
+    ],
+    stack: ['TypeScript', 'Nostr', 'Lightning', 'NWC', 'Pontmore'],
+    repo: { name: 'mk-Denver/pontpay', url: 'https://github.com/mk-Denver/pontpay' },
+  },
+];
+
+export const hackathon = {
+  name: 'LNpesa',
+  event: 'bitcoin++ Nairobi 2026 Open Source Edition',
+  award: 'Best Tool for Mobile Money brokers/agents using Bitcoin',
+  date: 'Jun 2026',
+  language: 'TypeScript',
+  stack: ['TypeScript', 'USSD', 'Nostr', 'Pontmore', 'SQLite'],
+  summary:
+    'Bitcoin on any phone without a smartphone or app — dial a USSD code to become a Pontmore agent in 30 seconds. Built on Africa\'s Talking, Node.js/Express, SQLite, Nostr, and Pontmore.',
+  repo: { name: 'mk-Denver/lnpesa', url: 'https://github.com/mk-Denver/lnpesa' },
+  eventRecord: {
+    label: 'Event record',
+    url: 'https://btcpp.dev/whois/denver-mtange',
+  },
+} as const;
+
+export const supportingTools: Project[] = [
+  {
+    slug: 'pontfuzz-tester',
+    name: 'pontfuzz-tester',
+    title: 'Pontmore protocol fuzz harness',
+    language: 'Rust',
+    period: 'Nov 2026',
+    summary:
+      'Seeded fuzz and protocol-testing harness for Pontmore PIP-00 agent definitions, PIP-01 escrow descriptors, and PIP-02 pontmore/swap@1 coordination histories.',
+    highlights: [
+      'Reference crate used as the oracle',
+      'Optional implementation adapter over JSON Lines',
+      'Signed PIP-02 history generation for both swap directions',
+    ],
+    stack: ['Rust', 'PIP-00', 'PIP-01', 'PIP-02'],
+    repo: { name: 'mk-Denver/pontfuzz-tester', url: 'https://github.com/mk-Denver/pontfuzz-tester' },
+  },
+  {
+    slug: 'pontmore-escrow-client',
+    name: 'pontmore-escrow-client',
+    title: 'Escrow discovery and Lightning QR test client',
+    language: 'JavaScript',
+    period: 'Aug 2026',
+    summary:
+      'Nostr escrow discovery and Lightning QR payment test client. Finds PIP-01 services on relays and exercises funding with real Lightning invoices.',
+    highlights: [
+      'Discovers kind 30361 escrow descriptors on Nostr',
+      'Validates standalone service schemas before invocation',
+      'QR invoices for live Lightning funding tests',
+    ],
+    stack: ['JavaScript', 'Nostr', 'Lightning', 'PIP-01'],
+    repo: {
+      name: 'mk-Denver/pontmore-escrow-client',
+      url: 'https://github.com/mk-Denver/pontmore-escrow-client',
+    },
   },
 ];
 
@@ -199,7 +351,7 @@ export const focusAreas = [
     key: 'tooling',
     label: 'Developer Tooling',
     blurb:
-      'Building Rust workspace tooling for descriptor parsing, validation, and censorship resistance.',
+      'Building Rust and TypeScript protocol tooling for descriptors, swap reconstruction, fuzzing, and escrow testing.',
     cta: 'View tooling',
   },
   {

@@ -3,12 +3,13 @@ import Link from 'next/link';
 import GitHubLink from '@/components/GitHubLink';
 import TerminalBlock from '@/components/TerminalBlock';
 import SectionLabel from '@/components/SectionLabel';
-import { workspace } from '@/lib/content';
+import ProjectCard from '@/components/ProjectCard';
+import { supportingTools, workspace } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Developer Tooling',
   description:
-    'descriptor-POC — a Rust workspace implementing descriptor parsing and validation rules across composable crates.',
+    'Rust and TypeScript protocol tooling — descriptor-POC, Pontmore fuzzing, and escrow test clients.',
 };
 
 export default function ToolingPage() {
@@ -20,9 +21,10 @@ export default function ToolingPage() {
             <Link href="/">~/home</Link> / tooling
           </p>
           <h1>Developer Tooling</h1>
-          <p className="muted">
-            Rust workspace tooling built for descriptor parsing, validation
-            rules, and censorship-resistant developer workflows.
+          <p className="pageLead">
+            Rust and TypeScript tooling for descriptor parsing, validation,
+            Pontmore protocol testing, and censorship-resistant developer
+            workflows.
           </p>
         </div>
       </section>
@@ -82,6 +84,22 @@ export default function ToolingPage() {
             <GitHubLink href={workspace.repo.url} variant="solid">
               {workspace.repo.name}
             </GitHubLink>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionLabel index="pontmore">supporting tooling</SectionLabel>
+          <h2>Protocol test clients</h2>
+          <p className="muted">
+            Public Pontmore tools for fuzzing protocol objects and exercising
+            escrow discovery with Lightning payments.
+          </p>
+          <div className="compactList">
+            {supportingTools.map((tool) => (
+              <ProjectCard key={tool.slug} project={tool} featured />
+            ))}
           </div>
         </div>
       </section>

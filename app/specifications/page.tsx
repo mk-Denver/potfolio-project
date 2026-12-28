@@ -30,7 +30,7 @@ export default function SpecificationsPage() {
             <Link href="/">~/home</Link> / specifications
           </p>
           <h1>Specifications</h1>
-          <p className="muted">
+          <p className="pageLead">
             Contributions to the Pontmore protocol core repository. Specification
             work covering escrow lifecycle, funding observation, and release
             mechanisms — extended as standalone escrows layered on PIP-01.

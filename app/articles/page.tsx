@@ -18,8 +18,9 @@ export default function ArticlesPage() {
             <Link href="/">~/home</Link> / articles
           </p>
           <h1>Technical Writing</h1>
-          <p className="muted">
-            Technical deep-dives authored for <span className="accent">DEV Community</span> and{' '}
+          <p className="pageLead">
+            Technical deep-dives authored for{' '}
+            <span className="accent">DEV Community</span> and{' '}
             <span className="accent">Open Bitcoin Africa</span>, covering protocol
             design, service discovery, and trust-minimized escrow architecture.
           </p>
@@ -29,30 +30,28 @@ export default function ArticlesPage() {
       <section className="section">
         <div className="container">
           <SectionLabel index="pubs">writing</SectionLabel>
-          <div className="list">
+          <div className="writingList writingListFull">
             {articles.map((article) => (
-              <article className="articleEntry" key={article.slug}>
-                <div className="articleMeta">
-                  <span className="articlePub">{article.publication}</span>
-                  <span>·</span>
-                  <span>{article.topic}</span>
-                  <span>·</span>
+              <article className="writingItem" key={article.slug}>
+                <div className="writingMeta">
                   <span>{article.date}</span>
+                  <span>{article.publication}</span>
+                  <span>{article.topic}</span>
                 </div>
-                <h2 className="articleTitle">{article.title}</h2>
-                <p className="articleSummary">{article.summary}</p>
-                {article.url && (
-                  <div className="actions">
+                <div>
+                  <h2 className="writingTitle">{article.title}</h2>
+                  <p>{article.summary}</p>
+                  {article.url && (
                     <a
                       href={article.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="btn btnSecondary"
+                      className="textLink"
                     >
-                      Read article →
+                      Read article ↗
                     </a>
-                  </div>
-                )}
+                  )}
+                </div>
               </article>
             ))}
           </div>

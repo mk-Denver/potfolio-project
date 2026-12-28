@@ -39,7 +39,7 @@ export default function DonatePage() {
             <Link href="/">~/home</Link> / donate
           </p>
           <h1>Support my work</h1>
-          <p className="muted">
+          <p className="pageLead">
             If my open-source contributions, protocol specs, or technical writing
             have been useful to you, consider supporting my work. Every bit helps
             keep the momentum going.
