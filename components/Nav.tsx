@@ -5,10 +5,11 @@ import { usePathname } from 'next/navigation';
 import { profile } from '@/lib/content';
 
 const links = [
-  { href: '/', label: '~/home' },
-  { href: '/specifications', label: 'specifications' },
+  { href: '/', label: 'home' },
+  { href: '/specifications', label: 'specs' },
+  { href: '/projects', label: 'projects' },
   { href: '/tooling', label: 'tooling' },
-  { href: '/articles', label: 'articles' },
+  { href: '/articles', label: 'writing' },
 ];
 
 export default function Nav() {
@@ -17,10 +18,13 @@ export default function Nav() {
     <header className="header">
       <div className="container nav">
         <Link href="/" className="brand">
-          <span className="brandPrompt">$</span>
-          <span className="brandName">{profile.handle}</span>
+          <span className="brandMark">dm</span>
+          <span className="brandText">
+            <span className="brandName">{profile.handle}</span>
+            <span className="brandRole">bitcoin · lightning · nostr</span>
+          </span>
         </Link>
-        <nav className="navLinks">
+        <nav className="navLinks" aria-label="Primary">
           {links.map((link) => {
             const active =
               link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
